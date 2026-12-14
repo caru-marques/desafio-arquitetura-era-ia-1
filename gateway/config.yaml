@@ -1,0 +1,34 @@
+# LiteLLM Proxy — gateway de IA do helpdesk.
+#
+# Nomes lógicos (capacidades) que `app/` consome. Nenhum nome físico
+# (`gpt-fake-*`, `claude-fake-*`) aparece em `app/`: o mapeamento físico
+# vive só aqui.
+#
+# As chaves dos providers são lidas do ambiente do serviço `gateway`
+# (env_file: .env no compose). A chave do próprio gateway (master key)
+# vem de GATEWAY_KEY.
+
+model_list:
+  - model_name: classification
+    litellm_params:
+      model: openai/gpt-fake-large
+      api_base: http://provider-fake:8090/openai/v1
+      api_key: os.environ/FAKE_OPENAI_KEY
+  - model_name: extraction
+    litellm_params:
+      model: openai/gpt-fake-large
+      api_base: http://provider-fake:8090/openai/v1
+      api_key: os.environ/FAKE_OPENAI_KEY
+  - model_name: reply-suggestion
+    litellm_params:
+      model: anthropic/claude-fake-large
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+  - model_name: topics-report
+    litellm_params:
+      model: anthropic/claude-fake-large
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+
+general_settings:
+  master_key: os.environ/GATEWAY_KEY

@@ -5,6 +5,23 @@ services:
     ports:
       - "8090:8090"
 
+  gateway:
+    image: ghcr.io/berriai/litellm:v1.102.1
+    command: ["--config", "/gateway/config.yaml"]
+    env_file: .env
+    volumes:
+      - ./gateway/config.yaml:/gateway/config.yaml:ro
+    ports:
+      - "4000:4000"
+    depends_on:
+      provider-fake:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/liveliness')"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
   edge:
     image: nginx:1.27-alpine
     ports:
@@ -17,7 +34,8 @@ services:
 
   app:
     build: ./app
-    env_file: .env
+    environment:
+      GATEWAY_KEY: ${GATEWAY_KEY}
     volumes:
       - ./data:/data:ro
     healthcheck:
@@ -26,5 +44,5 @@ services:
       timeout: 3s
       retries: 20
     depends_on:
-      provider-fake:
+      gateway:
         condition: service_healthy

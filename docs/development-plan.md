@@ -82,29 +82,29 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 ## Etapa 4 — Planejar, pilotar e refatorar com agente + tag `v2-decoupled` (Requisito 4)
 
 ### Plano
-- [ ] Escrever `docs/refactoring-plan.md` com:
-  - [ ] Componentes-alvo.
-  - [ ] Estratégia de cada um (aumentar `A`, reduzir `Ca`, inverter dependência, compor em vez de herdar).
-  - [ ] Critério de pronto baseado na métrica.
-- [ ] Subir o gateway (serviço `gateway` no compose) com a configuração versionada em `gateway/`.
+- [x] Escrever `docs/refactoring-plan.md` com:
+  - [x] Componentes-alvo.
+  - [x] Estratégia de cada um (aumentar `A`, reduzir `Ca`, inverter dependência, compor em vez de herdar).
+  - [x] Critério de pronto baseado na métrica.
+- [x] Subir o gateway (serviço `gateway` no compose) com a configuração versionada em `gateway/`.
 
 ### Piloto
-- [ ] Executar um piloto em **um único componente** antes de escalar.
-- [ ] Registrar no plano a medição **antes** e **depois** do piloto.
-- [ ] Registrar no plano pelo menos **uma revisão** (o que mudou do plano original e por quê, com base no piloto/medição).
+- [x] Executar um piloto em **um único componente** antes de escalar.
+- [x] Registrar no plano a medição **antes** e **depois** do piloto.
+- [x] Registrar no plano pelo menos **uma revisão** (o que mudou do plano original e por quê, com base no piloto/medição).
 
 ### Refatoração com agente de IA
-- [ ] Realizar a refatoração usando um agente de IA.
-- [ ] Registrar no plano o **handoff**: o que foi entregue ao agente e como métrica + testes foram usados para aceitar/rejeitar o que ele produziu.
+- [x] Realizar a refatoração usando um agente de IA.
+- [x] Registrar no plano o **handoff**: o que foi entregue ao agente e como métrica + testes foram usados para aceitar/rejeitar o que ele produziu.
 
 ### Gateway mínimo na `v2-decoupled`
-- [ ] A aplicação passa a chamar os modelos **só pelo gateway**, com **nomes lógicos** e **uma chave do próprio gateway**, **sem** as chaves dos providers.
-- [ ] Nenhum nome de modelo físico (`gpt-fake-*`, `claude-fake-*`) em `app/`.
-- [ ] Manter um modelo `large` por trás de cada capacidade (os dois `large` são equivalentes; um `mini` mudaria as saídas que a suíte fixou).
+- [x] A aplicação passa a chamar os modelos **só pelo gateway**, com **nomes lógicos** e **uma chave do próprio gateway**, **sem** as chaves dos providers.
+- [x] Nenhum nome de modelo físico (`gpt-fake-*`, `claude-fake-*`) em `app/`.
+- [x] Manter um modelo `large` por trás de cada capacidade (os dois `large` são equivalentes; um `mini` mudaria as saídas que a suíte fixou).
 
 ### Encerramento da etapa
-- [ ] Comportamento externo inalterado: mesmas rotas, mesmos modos de resposta; suíte de caracterização passa **sem alteração**.
-- [ ] Medir com o mesmo script e versionar `metrics/results/v2-decoupled.csv` + gráfico.
+- [x] Comportamento externo inalterado: mesmas rotas, mesmos modos de resposta; suíte de caracterização passa **sem alteração**.
+- [x] Medir com o mesmo script e versionar `metrics/results/v2-decoupled.csv` + gráfico.
 - [ ] Marcar o commit com a tag `v2-decoupled` e publicar (`git push --tags`).
 - [ ] Conferir `git diff v1-coupled v2-decoupled -- tests/characterization/` = vazio.
 
