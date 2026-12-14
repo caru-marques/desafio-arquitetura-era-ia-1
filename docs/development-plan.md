@@ -62,20 +62,20 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 
 ## Etapa 3 — Métrica de acoplamento + medir `v1` (Requisito 3)
 
-- [ ] Escrever o script em `metrics/` que recebe o caminho do código (pasta `app/helpdesk/` de qualquer checkout).
-- [ ] Implementar exatamente a régua:
-  - [ ] Componente = cada módulo `.py` de `app/helpdesk/` (incluindo subpastas), identificado por caminho com pontos (ex.: `adapters.gateway`), exceto `__init__.py`.
-  - [ ] Dependência = `import` (relativo ou absoluto) que resolve para outro componente; libs externas e stdlib **não contam**.
-  - [ ] `Ca` = quantos componentes importam este; `Ce` = quantos este importa.
-  - [ ] `I = Ce / (Ce + Ca)`, ou `0` quando os dois são zero.
-  - [ ] `A` = classes abstratas (herdam `typing.Protocol` ou `abc.ABC`) ÷ total de classes do módulo, ou `0` sem classes.
-  - [ ] `D = |A + I - 1|`.
-  - [ ] Valores arredondados a 2 casas.
-- [ ] O script grava `metrics/results/<name>.csv` com cabeçalho exato `component,ca,ce,i,a,d`.
-- [ ] O script gera um gráfico A × I com a **Main Sequence** traçada.
-- [ ] Validar o script à mão em 2–3 módulos (conferir números antes de confiar).
-- [ ] Identificar componentes concretos "estáveis por natureza" (ex.: tipos de valor de domínio) que caem na zona de dor pela fórmula; anotá-los para declarar no ADR da métrica (com justificativa). **Não** incluir o componente que chama o gateway nem os componentes das features.
-- [ ] Medir a `v1-coupled`: `git worktree add ../v1 v1-coupled`, rodar o script da branch atual sobre `../v1/helpdesk` e versionar `metrics/results/v1-coupled.csv` + gráfico.
+- [x] Escrever o script em `metrics/` que recebe o caminho do código (pasta `app/helpdesk/` de qualquer checkout).
+- [x] Implementar exatamente a régua:
+  - [x] Componente = cada módulo `.py` de `app/helpdesk/` (incluindo subpastas), identificado por caminho com pontos (ex.: `adapters.gateway`), exceto `__init__.py`.
+  - [x] Dependência = `import` (relativo ou absoluto) que resolve para outro componente; libs externas e stdlib **não contam**.
+  - [x] `Ca` = quantos componentes importam este; `Ce` = quantos este importa.
+  - [x] `I = Ce / (Ce + Ca)`, ou `0` quando os dois são zero.
+  - [x] `A` = classes abstratas (herdam `typing.Protocol` ou `abc.ABC`) ÷ total de classes do módulo, ou `0` sem classes.
+  - [x] `D = |A + I - 1|`.
+  - [x] Valores arredondados a 2 casas.
+- [x] O script grava `metrics/results/<name>.csv` com cabeçalho exato `component,ca,ce,i,a,d`.
+- [x] O script gera um gráfico A × I com a **Main Sequence** traçada.
+- [x] Validar o script à mão em 2–3 módulos (conferir números antes de confiar).
+- [x] Identificar componentes concretos "estáveis por natureza" (ex.: tipos de valor de domínio) que caem na zona de dor pela fórmula; anotá-los para declarar no ADR da métrica (com justificativa). **Não** incluir o componente que chama o gateway nem os componentes das features.
+- [x] Medir a `v1-coupled`: `git worktree add ../v1 v1-coupled`, rodar o script da branch atual sobre `../v1/helpdesk` e versionar `metrics/results/v1-coupled.csv` + gráfico.
 
 ---
 

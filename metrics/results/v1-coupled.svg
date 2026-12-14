@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="690" viewBox="0 0 670 690" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="670" height="690" fill="#ffffff"/>
+<rect x="70.0" y="340.0" width="280.0" height="280.0" fill="#fde2e2"/>
+<rect x="350.0" y="60.0" width="280.0" height="280.0" fill="#e8f0fe"/>
+<text x="210.0" y="480.0" text-anchor="middle" font-size="12" fill="#b30000">zona de dor</text>
+<text x="490.0" y="200.0" text-anchor="middle" font-size="12" fill="#1a56db">zona de inutilidade</text>
+<line x1="70.0" y1="60.0" x2="70.0" y2="620.0" stroke="#333" stroke-width="1.5"/>
+<line x1="70.0" y1="620.0" x2="630.0" y2="620.0" stroke="#333" stroke-width="1.5"/>
+<line x1="70.0" y1="620.0" x2="70.0" y2="626.0" stroke="#333"/>
+<text x="70.0" y="642.0" text-anchor="middle" font-size="13" fill="#333">0</text>
+<line x1="64.0" y1="620.0" x2="70.0" y2="620.0" stroke="#333"/>
+<text x="60.0" y="624.0" text-anchor="end" font-size="13" fill="#333">0</text>
+<line x1="350.0" y1="620.0" x2="350.0" y2="626.0" stroke="#333"/>
+<text x="350.0" y="642.0" text-anchor="middle" font-size="13" fill="#333">0.5</text>
+<line x1="64.0" y1="340.0" x2="70.0" y2="340.0" stroke="#333"/>
+<text x="60.0" y="344.0" text-anchor="end" font-size="13" fill="#333">0.5</text>
+<line x1="630.0" y1="620.0" x2="630.0" y2="626.0" stroke="#333"/>
+<text x="630.0" y="642.0" text-anchor="middle" font-size="13" fill="#333">1</text>
+<line x1="64.0" y1="60.0" x2="70.0" y2="60.0" stroke="#333"/>
+<text x="60.0" y="64.0" text-anchor="end" font-size="13" fill="#333">1</text>
+<line x1="70.0" y1="60.0" x2="630.0" y2="620.0" stroke="#d9480f" stroke-width="2.5" stroke-dasharray="7,5"/>
+<text x="551.6" y="138.4" font-size="12" fill="#d9480f" transform="rotate(-45 551.6 138.4)">Main Sequence (D = 0)</text>
+<text x="335.0" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#111">v1-coupled</text>
+<text x="335.0" y="668.0" text-anchor="middle" font-size="14" fill="#111">I (instabilidade) →</text>
+<text x="18" y="345.0" text-anchor="middle" font-size="14" fill="#111" transform="rotate(-90 18 345.0)">A (abstração) →</text>
+<circle cx="490.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="499.0" y="608.0" font-size="12" fill="#111">classification</text>
+<circle cx="70.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="79.0" y="608.0" font-size="12" fill="#111">config</text>
+<circle cx="490.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="499.0" y="594.0" font-size="12" fill="#111">extraction</text>
+<circle cx="182.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="191.0" y="608.0" font-size="12" fill="#111">llm</text>
+<circle cx="630.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="639.0" y="608.0" font-size="12" fill="#111">main</text>
+<circle cx="518.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="527.0" y="608.0" font-size="12" fill="#111">report</text>
+<circle cx="70.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="79.0" y="594.0" font-size="12" fill="#111">schemas</text>
+<circle cx="490.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="499.0" y="580.0" font-size="12" fill="#111">suggestion</text>
+<circle cx="350.0" cy="620.0" r="6" fill="#1a56db" stroke="#0b2e6f" stroke-width="1"/>
+<text x="359.0" y="608.0" font-size="12" fill="#111">tickets</text>
+</svg>
