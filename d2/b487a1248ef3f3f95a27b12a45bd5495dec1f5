@@ -1,0 +1,27 @@
+metrics/measure.py
+  s_60b7dcf282c42a::t_9549cd8cf6f14f 1-28,31-325
+  s_60b7dcf282c42a::t_21220714574759 29-30
+metrics/results/v1-coupled.csv
+  s_60b7dcf282c42a::t_8367eb2147d3b9 1-10
+metrics/results/v1-coupled.svg
+  s_60b7dcf282c42a::t_8367eb2147d3b9 1-44
+docs/development-plan.md
+  s_60b7dcf282c42a::t_d3e5a8f17e3298 65-76
+  s_60b7dcf282c42a::t_5d0353e2a03aef 77-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d2b487a1248ef3f3f95a27b12a45bd5495dec1f5",
+  "prompts": {},
+  "sessions": {
+    "s_60b7dcf282c42a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3621dd29-dfc5-4893-aeab-87363d1ad967",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.99>"
+    }
+  }
+}
