@@ -55,7 +55,7 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 - [x] Documentar no README o comando único que roda a suíte contra a aplicação no compose.
 - [x] Rodar a suíte contra a aplicação recebida e garantir que passa.
 - [x] Garantir que neste commit `app/` é **exatamente** o do repositório base.
-- [ ] Marcar o commit com a tag `v1-coupled` e publicar (`git push --tags`).
+- [x] Marcar o commit com a tag `v1-coupled` e publicar (`git push --tags`).
 - [ ] Lembrar: essa suíte será a mesma (sem diff) entre `v1-coupled` e `v2-decoupled`; na `main` ela pode ser atualizada para o contrato novo (Etapa 6).
 
 ---
