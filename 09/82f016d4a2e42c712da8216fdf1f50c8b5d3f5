@@ -1,0 +1,41 @@
+tests/characterization/fixtures/f1_classification_empty_text.json
+  s_d0121c906baae1::t_fbc539091ca280 1-16
+tests/characterization/test_helpdesk_api.py
+  s_d0121c906baae1::t_1149305b9013a4 1-127
+tests/characterization/fixtures/f2_suggestion_empty_text.json
+  s_d0121c906baae1::t_fbc539091ca280 1-16
+docs/development-plan.md
+  s_d0121c906baae1::t_c31b012ee4938b 57
+  s_d0121c906baae1::t_36fc2f96cf8d9c 55
+  s_d0121c906baae1::t_26c569a5a51f1c 52-54,56
+README.md
+  s_d0121c906baae1::t_bff8ffbfd05432 196-207
+tests/characterization/fixtures/f3_topics_inverted_period.json
+  s_d0121c906baae1::t_fbc539091ca280 1-3
+tests/characterization/fixtures/f3_topics_ok.json
+  s_d0121c906baae1::t_fbc539091ca280 1-142
+tests/characterization/fixtures/f4_extraction_empty_text.json
+  s_d0121c906baae1::t_fbc539091ca280 1-16
+tests/characterization/fixtures/f4_extraction_ok.json
+  s_d0121c906baae1::t_fbc539091ca280 1-5
+tests/characterization/fixtures/f1_classification_ok.json
+  s_d0121c906baae1::t_fbc539091ca280 1-5
+tests/characterization/fixtures/f2_suggestion_ok.json
+  s_d0121c906baae1::t_fbc539091ca280 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0982f016d4a2e42c712da8216fdf1f50c8b5d3f5",
+  "prompts": {},
+  "sessions": {
+    "s_d0121c906baae1": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2e100a72-444a-4e1a-8dcd-7d5b9fc95426",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.99>"
+    }
+  }
+}
