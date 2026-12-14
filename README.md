@@ -118,6 +118,81 @@ São situações intencionais. Cada uma tem uma pista.
 - Os padrões dos SDKs não foram pensados para o seu orçamento de latência. Pista: descubra qual é o timeout e quantos retries os SDKs `openai` e `anthropic` fazem por padrão, e compare com os 30 segundos da borda.
 - O modelo barato não é tão bom. Pista: antes de decidir onde aceitar um fallback com modelo fraco, chame cada tarefa nos dois tamanhos e compare as saídas.
 
+## Diagnóstico da v1
+
+As quatro dores do cenário foram reproduzidas pela borda (`localhost:8000`), com o `provider-fake` em modo normal salvo indicação. Cada uma registra o comando, o que foi observado e a causa no código de `app/`. A prova observável de todas é o `GET /admin/calls`, cujos itens trazem `provider`, `model`, `task`, `stream`, `status`, `input_tokens`, `output_tokens` e `duration_ms`.
+
+### Dor 1 — o relatório do mês não chega
+
+**Comando:**
+
+```bash
+curl -s -w "HTTP %{http_code} em %{time_total}s | 1º byte %{time_starttransfer}s\n" \
+  -X POST localhost:8000/reports/topics -H "Content-Type: application/json" \
+  -d '{"start": "2026-08-01", "end": "2026-08-31"}'
+```
+
+**Observado:** `HTTP 504`, tempo total `30,03 s`, primeiro byte aos `30,03 s` (nada chega até o timeout). O corpo é a página `504 Gateway Time-out` do nginx. No `/admin/calls`, aparecem chamadas `topics` no `claude-fake-large`, em lote, uma depois da outra, cada uma com `duration_ms` de ~`9.7–9.8 s`, ~`6600` tokens de entrada e ~`360` de saída, todas com `stream=False`. Em 30 s só ~5 lotes concluem; o 6º fica com `status=null`/`duration_ms=null` quando a borda corta. O mês inteiro são 5.000 tickets = 34 lotes de 150.
+
+**Causa:** [report.py](app/helpdesk/report.py) itera os lotes de `TICKETS_PER_CALL=150` ([config.py](app/helpdesk/config.py)) e chama `llm.call_anthropic` **um depois do outro, sem timeout e sem streaming**. O total (~34 × ~9,7 s ≈ 330 s) passa muito dos 30 s de `proxy_read_timeout` do [edge/nginx.conf](edge/nginx.conf). Bônus observado: mesmo depois do `504`, o `app` continua processando os lotes restantes (novas chamadas `topics` seguem aparecendo no `/admin/calls`) — desistir não é cancelar.
+
+### Dor 2 — a sugestão de resposta deixa o atendente esperando sem ver nada
+
+**Comando:**
+
+```bash
+curl -s -w "HTTP %{http_code} em %{time_total}s | 1º byte %{time_starttransfer}s\n" \
+  -X POST localhost:8000/tickets/reply-suggestion -H "Content-Type: application/json" \
+  -d '{"ticket_id": "TK-00001", "text": "O código de rastreio do pedido não mostra nenhuma atualização."}'
+```
+
+**Observado:** `HTTP 200`, tempo total `15,84 s` e primeiro byte também aos `15,84 s` — ou seja, nada é enviado antes da resposta completa. No `/admin/calls`: uma única chamada `suggest` no `claude-fake-large`, `stream=False`, `duration_ms=15829`, `output_tokens=601`.
+
+**Causa:** [suggestion.py](app/helpdesk/suggestion.py) chama `llm.call_anthropic`, que usa `anthropic_client.messages.create` **sem streaming** ([llm.py](app/helpdesk/llm.py)). O SDK acumula a geração inteira e a rota só responde no fim. A latência do modelo (`800 ms` até o 1º token + `40 tokens/s` → ~15 s para 601 tokens) é invisível para o atendente.
+
+### Dor 3 — provider fora do ar ou travado derruba parte do helpdesk
+
+**Comando (fora do ar):**
+
+```bash
+curl -s -X POST localhost:8090/admin/failures -H "Content-Type: application/json" \
+  -d '{"provider": "openai", "mode": "error_500"}'
+curl -s -w "HTTP %{http_code} em %{time_total}s\n" \
+  -X POST localhost:8000/tickets/classification -H "Content-Type: application/json" \
+  -d '{"ticket_id": "TK-00001", "text": "Meu pedido não chegou, é urgente"}'
+```
+
+**Observado (`error_500` no `openai`):** F1 (classificação) e F4 (extração) respondem `HTTP 500` em ~`1,3–1,5 s`; F2 (sugestão, que usa `anthropic`) segue `200`. No `/admin/calls`, cada uma de F1 e F4 gerou **3 tentativas** com `status=500` (`1` + `2` retries do SDK `openai`), sem tokens de saída.
+
+**Comando (travado):**
+
+```bash
+curl -s -X POST localhost:8090/admin/failures -H "Content-Type: application/json" \
+  -d '{"provider": "anthropic", "mode": "timeout"}'
+curl -s -w "HTTP %{http_code} em %{time_total}s\n" \
+  -X POST localhost:8000/tickets/reply-suggestion -H "Content-Type: application/json" \
+  -d '{"ticket_id": "TK-00004", "text": "O rastreio não atualiza"}'
+```
+
+**Observado (`timeout` no `anthropic`):** F2 fica pendurada e a borda devolve `HTTP 504` aos `30,04 s`. Um único provider fora do ar derruba todas as features que dependem dele (`openai` → F1/F4; `anthropic` → F2/F3), sem fallback para o outro provider.
+
+**Causa:** a aplicação não configura timeout nem política de retry — [llm.py](app/helpdesk/llm.py) cria os clientes com os padrões dos SDKs. O SDK `openai` repete `5xx`/`429` algumas vezes e então estoura; em `timeout` a chamada fica pendurada e é a borda (`30 s`) quem corta. Não há caminho alternativo entre providers.
+
+### Dor 4 — trocar de modelo exige código + rebuild
+
+**Passos executados:**
+
+```bash
+# 1. editar app/helpdesk/config.py: CLASSIFICATION_MODEL = "gpt-fake-large" -> "gpt-fake-mini"
+docker-compose build app && docker-compose up -d app
+curl -s -X POST localhost:8000/tickets/classification -H "Content-Type: application/json" \
+  -d '{"ticket_id": "TK-00001", "text": "Meu pedido não chegou, é urgente"}'
+```
+
+**Observado:** após editar + rebuild + recriar o container, a F1 passou a usar `gpt-fake-mini` (o `/admin/calls` mostra `model=gpt-fake-mini`, `duration_ms=379`). A alteração foi **desfeita** em seguida (com novo `build`/`up`) e o `/admin/calls` voltou a `gpt-fake-large`. Nenhum diff permaneceu em `app/`.
+
+**Causa:** os nomes de modelo são constantes fixas em [config.py](app/helpdesk/config.py) e o código é embutido na imagem (`COPY helpdesk ./helpdesk` no [Dockerfile](app/Dockerfile)). Não existe configuração em runtime nem variável de ambiente para o nome do modelo: qualquer troca exige editar código, reconstruir a imagem e recriar o container.
+
 ## Tecnologias obrigatórias
 
 - Docker e Docker Compose v2

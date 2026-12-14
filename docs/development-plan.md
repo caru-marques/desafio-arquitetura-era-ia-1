@@ -37,13 +37,13 @@ Este plano cobre todos os requisitos (1–7), os critérios de aceite e as seç�
 
 Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes** de mexer em `app/`.
 
-- [ ] Reproduzir a **dor 1 — relatório do mês não chega**: pedir o relatório do mês inteiro, observar o `504` da borda (~30 s), registrar tempo e status.
-- [ ] Reproduzir a **dor 2 — sugestão de resposta deixa o atendente esperando sem ver nada**: medir o tempo até qualquer byte da F2 (tela parada).
-- [ ] Reproduzir a **dor 3 — provider fora do ar/travado derruba parte do helpdesk**: usar `/admin/failures` (ex.: `error_500`, `timeout`) no provider de F1/F4 ou F2/F3 e observar as features afetadas.
-- [ ] Reproduzir a **dor 4 — trocar modelo exige código + rebuild**: alterar temporariamente o nome do modelo em `app/helpdesk/config.py`, reconstruir a imagem e **desfazer a alteração** logo depois (antes da tag `v1-coupled`).
-- [ ] Para cada dor, documentar no README (seção "Diagnóstico da v1"): comando executado, o que foi observado (status, tempo, registros de `/admin/calls`) e o trecho de `app/` onde está a causa.
-- [ ] Usar `/admin/calls` como prova observável (provider, model, task, stream, status, tokens, duração).
-- [ ] Não alterar `app/` nesta etapa (exceto a demonstração da dor 4, que é revertida).
+- [x] Reproduzir a **dor 1 — relatório do mês não chega**: pedir o relatório do mês inteiro, observar o `504` da borda (~30 s), registrar tempo e status.
+- [x] Reproduzir a **dor 2 — sugestão de resposta deixa o atendente esperando sem ver nada**: medir o tempo até qualquer byte da F2 (tela parada).
+- [x] Reproduzir a **dor 3 — provider fora do ar/travado derruba parte do helpdesk**: usar `/admin/failures` (ex.: `error_500`, `timeout`) no provider de F1/F4 ou F2/F3 e observar as features afetadas.
+- [x] Reproduzir a **dor 4 — trocar modelo exige código + rebuild**: alterar temporariamente o nome do modelo em `app/helpdesk/config.py`, reconstruir a imagem e **desfazer a alteração** logo depois (antes da tag `v1-coupled`).
+- [x] Para cada dor, documentar no README (seção "Diagnóstico da v1"): comando executado, o que foi observado (status, tempo, registros de `/admin/calls`) e o trecho de `app/` onde está a causa.
+- [x] Usar `/admin/calls` como prova observável (provider, model, task, stream, status, tokens, duração).
+- [x] Não alterar `app/` nesta etapa (exceto a demonstração da dor 4, que é revertida).
 
 ---
 
