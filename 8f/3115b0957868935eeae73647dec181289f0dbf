@@ -1,0 +1,25 @@
+docs/development-plan.md
+  s_e931930107353b::t_88f1fc25e2b53d 40
+  s_e931930107353b::t_acb4872da50e65 41
+  s_e931930107353b::t_8550206698e183 43
+  s_e931930107353b::t_0f3e4845849ae3 44-46
+  s_e931930107353b::t_69de4227cd550d 42
+README.md
+  s_e931930107353b::t_b58136fc46ad72 121-195
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8f3115b0957868935eeae73647dec181289f0dbf",
+  "prompts": {},
+  "sessions": {
+    "s_e931930107353b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "975e71ca-4da8-49ae-b42b-09ae8ed5c3a0",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.99>"
+    }
+  }
+}
