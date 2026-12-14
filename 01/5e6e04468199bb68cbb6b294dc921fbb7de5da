@@ -1,0 +1,36 @@
+docs/development-plan.md
+  s_d2a290e827792e::t_25af99584c9127 23
+  s_a1a4a640c16ed0::t_d5ca4887985cae 1-18,33-241
+  s_d2a290e827792e::t_a3f305bbe48690 29
+  s_d2a290e827792e::t_c0d0b8ec3a98ce 22
+  s_d2a290e827792e::t_b5b8b786295535 30
+  s_d2a290e827792e::t_4c5d2da875c3ab 32
+  s_d2a290e827792e::t_dca948d96da114 19-20
+  s_d2a290e827792e::t_f9f0b2d4020735 21
+  s_d2a290e827792e::t_51615b1c1f2be2 24-28
+  s_d2a290e827792e::t_fe6e8d020383b5 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "015e6e04468199bb68cbb6b294dc921fbb7de5da",
+  "prompts": {},
+  "sessions": {
+    "s_a1a4a640c16ed0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "abbf1fe3-4037-4405-b692-74ad82d9da64",
+        "model": "unknown"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.99>"
+    },
+    "s_d2a290e827792e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ba2cac5f-997f-42ac-8fcb-6164b48a26f8",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.99>"
+    }
+  }
+}
