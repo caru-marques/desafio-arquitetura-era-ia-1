@@ -1,0 +1,69 @@
+app/helpdesk/interfaces.py
+  s_dab65fa8f03506::t_757d4c3fd627c0 1-14
+app/helpdesk/main.py
+  s_dab65fa8f03506::t_dcc1a5d3122097 4,10-13,22,27,32,37
+app/helpdesk/classification.py
+  s_dab65fa8f03506::t_3d3a57531fc040 1-2,5,8,13-15
+app/helpdesk/config.py
+  s_dab65fa8f03506::t_e5e26aa0560a1c 3-6
+compose.yaml
+  s_087955eb63d3d9::t_cbce87d643d41d 8-24
+  s_dab65fa8f03506::t_849d90922d9bbb 37-38,47
+app/helpdesk/gateway.py
+  s_dab65fa8f03506::t_9d35788eac770e 12
+  s_dab65fa8f03506::t_11495d3822cd2d 1-11,13-27
+app/helpdesk/report.py
+  s_dab65fa8f03506::t_8d9269c9bd8ad0 1-2,5-6,9-10,12,23
+metrics/results/v2-decoupled.csv
+  s_dab65fa8f03506::t_3710b6e00f24dd 1-11
+metrics/results/v2-decoupled.svg
+  s_dab65fa8f03506::t_3710b6e00f24dd 1-46
+app/helpdesk/extraction.py
+  s_dab65fa8f03506::t_ad1305c4e696a9 1,6,9,13-15
+docs/development-plan.md
+  s_087955eb63d3d9::t_0a3d11517a4b65 85-88
+  s_dab65fa8f03506::t_c6b29d075819ed 93
+  s_dab65fa8f03506::t_4bad18ec88cb88 102
+  s_dab65fa8f03506::t_ae7e353ae1a20d 106
+  s_dab65fa8f03506::t_4d7752933f7f2b 92
+  s_dab65fa8f03506::t_bcab1606cb5480 97
+  s_dab65fa8f03506::t_a40cb06d6f282e 103
+  s_dab65fa8f03506::t_39d9a29963692a 101
+  s_dab65fa8f03506::t_f78bc1d8f8e73c 107
+  s_087955eb63d3d9::t_1a32f824530124 89
+  s_dab65fa8f03506::t_ee3287d4ba36b3 98
+  s_dab65fa8f03506::t_f08098e8c968c4 94
+docs/refactoring-plan.md
+  s_dab65fa8f03506::t_f61c95877a1292 122-151
+  s_dab65fa8f03506::t_c925543c479a83 167-176
+  s_087955eb63d3d9::t_9af84fcabe4ece 1-121,152-154,164-166
+  s_dab65fa8f03506::t_92fcd2b57ebe03 155-163
+gateway/config.yaml
+  s_087955eb63d3d9::t_7e50bcf8e7dbfd 1-34
+app/helpdesk/suggestion.py
+  s_dab65fa8f03506::t_8d476b6a9c71d8 1,4,6-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a3a74bbf344dfb3ad8f3c168364ebaed7eba8c16",
+  "prompts": {},
+  "sessions": {
+    "s_087955eb63d3d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8ae085f8-3b41-444c-b5f8-c3426b282ac5",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.99>"
+    },
+    "s_dab65fa8f03506": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8845161e-200f-496f-a11f-8651eea7e933",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.99>"
+    }
+  }
+}
