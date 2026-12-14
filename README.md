@@ -193,6 +193,18 @@ curl -s -X POST localhost:8000/tickets/classification -H "Content-Type: applicat
 
 **Causa:** os nomes de modelo são constantes fixas em [config.py](app/helpdesk/config.py) e o código é embutido na imagem (`COPY helpdesk ./helpdesk` no [Dockerfile](app/Dockerfile)). Não existe configuração em runtime nem variável de ambiente para o nome do modelo: qualquer troca exige editar código, reconstruir a imagem e recriar o container.
 
+## Testes de caracterização
+
+A suíte em [tests/characterization/](tests/characterization/) exercita as 4 features pela borda HTTP pública (`localhost:8000`) e fixa, para cada caso, o status **e** o corpo completo da resposta (campos e valores), não apenas o status. São 8 casos: um de sucesso e um de erro de entrada por feature. Os corpos esperados ficam em [tests/characterization/fixtures/](tests/characterization/fixtures/).
+
+A suíte usa apenas a biblioteca padrão do Python (`unittest` + `urllib`) e roda contra a aplicação já em execução no compose, com um único comando:
+
+```bash
+python3 -m unittest discover -s tests/characterization -v
+```
+
+O host pode ser sobrescrito com a variável `HELPDESK_BASE_URL` (padrão `http://localhost:8000`). A suíte é o registro observável do comportamento da `v1-coupled` e deve passar, sem alteração, também na `v2-decoupled`.
+
 ## Tecnologias obrigatórias
 
 - Docker e Docker Compose v2

@@ -49,12 +49,12 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 
 ## Etapa 2 — Testes de caracterização + tag `v1-coupled` (Requisito 2)
 
-- [ ] Criar `tests/characterization/` com uma suíte que exercita as 4 features pela **API HTTP** (não chamadas internas).
-- [ ] A suíte fixa o **corpo** das respostas (campos **e valores**), não apenas o status HTTP.
-- [ ] Incluir pelo menos **1 caso de erro de entrada por feature**.
-- [ ] Documentar no README o comando único que roda a suíte contra a aplicação no compose.
-- [ ] Rodar a suíte contra a aplicação recebida e garantir que passa.
-- [ ] Garantir que neste commit `app/` é **exatamente** o do repositório base.
+- [x] Criar `tests/characterization/` com uma suíte que exercita as 4 features pela **API HTTP** (não chamadas internas).
+- [x] A suíte fixa o **corpo** das respostas (campos **e valores**), não apenas o status HTTP.
+- [x] Incluir pelo menos **1 caso de erro de entrada por feature**.
+- [x] Documentar no README o comando único que roda a suíte contra a aplicação no compose.
+- [x] Rodar a suíte contra a aplicação recebida e garantir que passa.
+- [x] Garantir que neste commit `app/` é **exatamente** o do repositório base.
 - [ ] Marcar o commit com a tag `v1-coupled` e publicar (`git push --tags`).
 - [ ] Lembrar: essa suíte será a mesma (sem diff) entre `v1-coupled` e `v2-decoupled`; na `main` ela pode ser atualizada para o contrato novo (Etapa 6).
 
