@@ -1,0 +1,34 @@
+docs/adr/0005-capacidades-logicas-mapeamento.md
+  s_7ac3051b4ce3ad::t_b1eb1e059f8565 1-91
+docs/adr/0006-leitura-metrica-excecoes.md
+  s_7ac3051b4ce3ad::t_e6be175630a3bf 1-97
+docs/adr/0004-escolha-posicao-gateway.md
+  s_7ac3051b4ce3ad::t_833885948a4030 1-83
+docs/development-plan.md
+  s_7ac3051b4ce3ad::t_9736bd9010cae9 177
+  s_7ac3051b4ce3ad::t_fa8c3af42c3efc 170,173-175
+  s_7ac3051b4ce3ad::t_667b34ffbcecae 169
+  s_7ac3051b4ce3ad::t_097299a9a3ebd9 172
+  s_7ac3051b4ce3ad::t_2d79a5ccc73380 171
+  s_7ac3051b4ce3ad::t_cfb9fd1c254cce 176
+  s_7ac3051b4ce3ad::t_9bd7811878d4e3 168
+  s_7ac3051b4ce3ad::t_1a5a905616f0dd 178
+docs/adr/0007-politica-corporativa-providers-teto.md
+  s_7ac3051b4ce3ad::t_a023e0d209830e 1-68
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eb2593d64ecae094a491b17291c66625c2cb98c7",
+  "prompts": {},
+  "sessions": {
+    "s_7ac3051b4ce3ad": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d79c2609-e307-444c-8b93-bc6b5a148197",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
