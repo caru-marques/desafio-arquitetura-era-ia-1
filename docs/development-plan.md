@@ -230,12 +230,12 @@ Executar num clone limpo do fork, seguindo **apenas** o README.
 
 ## Checklist de saída (resumo do entregável)
 
-- [ ] Fork público com branch `main` final + tags `v1-coupled` e `v2-decoupled` publicadas.
-- [ ] `README.md` substituído, com todas as seções obrigatórias.
-- [ ] `docs/adr/` com um arquivo por decisão e nível preenchido.
-- [ ] `docs/refactoring-plan.md` completo (plano, piloto, revisão, handoff).
-- [ ] `metrics/` (script) + `metrics/results/` (3 CSVs + 3 gráficos).
-- [ ] `gateway/` (configuração do gateway).
-- [ ] `compose.yaml` subindo tudo com um comando.
-- [ ] `tests/characterization/` rodando com comando único documentado.
-- [ ] `app/` refatorada, atrás do gateway, com o modo de cada feature decidido.
+- [x] Fork público com branch `main` final + tags `v1-coupled` e `v2-decoupled` publicadas.
+- [x] `README.md` substituído, com todas as seções obrigatórias.
+- [x] `docs/adr/` com um arquivo por decisão e nível preenchido.
+- [x] `docs/refactoring-plan.md` completo (plano, piloto, revisão, handoff).
+- [x] `metrics/` (script) + `metrics/results/` (3 CSVs + 3 gráficos).
+- [x] `gateway/` (configuração do gateway).
+- [x] `compose.yaml` subindo tudo com um comando.
+- [x] `tests/characterization/` rodando com comando único documentado.
+- [x] `app/` refatorada, atrás do gateway, com o modo de cada feature decidido.
