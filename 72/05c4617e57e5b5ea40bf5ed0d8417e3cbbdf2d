@@ -1,0 +1,40 @@
+README.md
+  s_8784ddbf34d645::t_e0460570f85dce 13-14
+  s_8784ddbf34d645::t_b9db55c36a0811 86,88,91-93,96-98,100,102,104-106,108,110,112-114,116
+  s_8784ddbf34d645::t_9d3f6d6de803af 257,259,261,263-268,270,272-274,276,278
+  s_8784ddbf34d645::t_efbd149716d445 332,334-344
+  s_8784ddbf34d645::t_c137917da39566 167,169,171-176,178
+  s_8784ddbf34d645::t_e877bdd07f6e9d 3,5,7
+  s_8784ddbf34d645::t_acaaf6824a2b84 146,148,150-155,157,159-163,165
+  s_8784ddbf34d645::t_9a303502b41e0e 180,182,184,186,188-192,195,197,199-208,211,218,220,222-241,244,246,248,250-254
+  s_8784ddbf34d645::t_5cce1678a1b112 280,282,284,286-290,292,294,296-309,311,313,315-328,330
+  s_8784ddbf34d645::t_236f15a8e2e526 118,120,122-128,130,132-135,137,139-140,142,144
+  s_8784ddbf34d645::t_14e5b48b6e4a67 77
+docs/development-plan.md
+  s_8784ddbf34d645::t_d2f343287dadfb 186
+  s_8784ddbf34d645::t_36d643f304b022 184
+  s_8784ddbf34d645::t_20e7a17988dfd3 187
+  s_8784ddbf34d645::t_c409b0e7d98fc2 192
+  s_8784ddbf34d645::t_ec0731efbd832a 193
+  s_8784ddbf34d645::t_c1d3c47c686594 190
+  s_8784ddbf34d645::t_8eea64722bd57f 189
+  s_8784ddbf34d645::t_9a4bdaf093f98c 185
+  s_8784ddbf34d645::t_808a74755dbfd2 188
+  s_8784ddbf34d645::t_cb47756c490ac7 191
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7205c4617e57e5b5ea40bf5ed0d8417e3cbbdf2d",
+  "prompts": {},
+  "sessions": {
+    "s_8784ddbf34d645": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "53c0521f-e453-49fa-bb1d-52f965fd65e9",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
