@@ -94,7 +94,7 @@ curl -s localhost:8000/health
 ```
 
 - `cp .env.example .env` cria o `.env` local com a `GATEWAY_KEY` (a chave do próprio gateway) e as chaves dos providers simulados (`FAKE_OPENAI_KEY`, `FAKE_ANTHROPIC_KEY`). As chaves dos providers vivem **só** no serviço `gateway`; o serviço `app` recebe apenas `GATEWAY_KEY`.
-- `docker compose up -d --build --wait` sobe os seis serviços — `provider-fake`, `postgres`, `gateway`, `gateway-init`, `edge` e `app` — e só retorna quando todos estão saudáveis. O `gateway-init` roda **sem passo manual**: cria as chaves virtuais `demo-budget` e `demo-rate-limit` via `/key/generate` (idempotente).
+- `docker compose up -d --build --wait` sobe os cinco serviços — `provider-fake`, `postgres`, `gateway`, `edge` e `app` — e só retorna quando todos estão saudáveis. Na subida, o próprio `gateway` roda **sem passo manual** a criação das chaves virtuais `demo-budget` e `demo-rate-limit` via `/key/generate` (idempotente).
 - `curl -s localhost:8000/health` deve responder `{"status":"ok"}` com `HTTP 200`.
 
 ### Testes de caracterização
@@ -279,7 +279,7 @@ Para trocar entre providers (ex.: `openai/gpt-fake-large` → `anthropic/claude-
 
 ## Roteiro de governança
 
-A governança mora no gateway: duas chaves virtuais de demonstração são criadas **sem passo manual** pelo serviço `gateway-init` na subida — [ADR 0001](docs/adr/0001-governanca-chaves-orcamentos-limites.md). As recusas acontecem **antes** de chegar ao provider: o `GET /admin/calls` **não** cresce com as requisições recusadas.
+A governança mora no gateway: duas chaves virtuais de demonstração são criadas **sem passo manual** pelo próprio serviço `gateway` na subida — [ADR 0001](docs/adr/0001-governanca-chaves-orcamentos-limites.md). As recusas acontecem **antes** de chegar ao provider: o `GET /admin/calls` **não** cresce com as requisições recusadas.
 
 Recupere (ou recrie, idempotente) as chaves e seus valores:
 

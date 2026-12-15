@@ -42,8 +42,7 @@ Preços (US$ por 1M tokens), da tabela de Modelos do `provider-fake/README.md`:
   `model_list`, copiando os preços do README do provider.
 - Criar as chaves de demonstração via `/key/generate` a partir de um script
   versionado (`gateway/create_keys.py`), executado sem passo manual pelo
-  serviço `gateway-init` que sobe junto com o compose (idempotente: recria os
-  aliases fixos).
+  próprio serviço `gateway` na subida (idempotente: recria os aliases fixos).
 - Uma chave `demo-budget` com `max_budget` menor que o custo de uma chamada
   (permite exatamente uma, recusa a seguinte); uma chave `demo-rate-limit`
   com `rpm_limit: 1`.

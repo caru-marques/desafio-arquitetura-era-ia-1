@@ -198,33 +198,33 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 
 Executar num clone limpo do fork, seguindo **apenas** o README.
 
-- [ ] `cp .env.example .env && docker compose up -d --build --wait` sobe tudo, e `curl -s localhost:8000/health` retorna `200` (sem passos manuais).
-- [ ] `grep -rE "gpt-fake|claude-fake" app/` → nada.
-- [ ] `grep -rE "FAKE_OPENAI_KEY|FAKE_ANTHROPIC_KEY|sk-fake-openai|sk-ant-fake" app/` → nada.
-- [ ] `docker compose exec app env` não contém as chaves dos providers.
-- [ ] `docker compose config` mostra que o serviço `app` não recebe essas chaves por variável, `env_file` ou arquivo montado.
-- [ ] **Troca de modelo**: alterar só a config do gateway + reiniciar só o `gateway`; próxima chamada aparece em `/admin/calls` com o novo modelo; `app` não foi reiniciado.
-- [ ] **Governança**: o roteiro do README mostra uma requisição recusada por orçamento e outra por limite de requisições; `/admin/calls` não cresce com as recusadas.
-- [ ] **Fallback técnico**: com o primário em `error_500`, a feature responde com sucesso; `/admin/calls` mostra as tentativas no primário (≤ declarado) seguidas do sucesso no destino equivalente do outro provider.
-- [ ] **Fallback modelo fraco**: com os dois `large` em `error_500`, cada uma das 4 features se comporta exatamente como a tabela de fallback do README declara.
-- [ ] **F1**: resultado completo ≤ 3 s.
-- [ ] **F2**: `curl -N` mostra primeiro trecho ≤ 1,5 s, e antes da metade do tempo total.
-- [ ] **F3**: pedido do mês responde ≤ 1 s; relatório obtido depois tem `total_tickets = 5000`; chamadas da tarefa `topics` registradas em `/admin/calls`.
-- [ ] **F3 falha**: com os dois providers em `error_500`, novo pedido de relatório chega a estado de falha visível com motivo em ≤ 60 s.
-- [ ] **F1 timeout**: com o primário da F1 em `timeout`, responde (sucesso via fallback ou erro explícito) em ≤ 15 s.
-- [ ] Nenhuma verificação acima produz `504` da borda.
-- [ ] Cada modo segue o contrato do padrão do requisito 6; se F2 usa streaming, com `midstream_error` no primário o cliente recebe evento `error` no formato dos Contratos sugeridos.
-- [ ] `metrics/results/` contém, para `v1-coupled`, `v2-decoupled` e `main`, CSV com cabeçalho `component,ca,ce,i,a,d` e gráfico A × I com a Main Sequence.
-- [ ] Rodar o script da `main` sobre um checkout da `v1-coupled` reproduz o CSV versionado para essa tag.
-- [ ] Na `main`, nenhum componente está na zona de dor (A<0,5, I<0,5 e D≥0,5), exceto os declarados como estáveis no ADR da métrica; o componente que chama o gateway e os de feature **não** podem ser exceção.
-- [ ] Na `main`, o código que chama o gateway (SDK/cliente HTTP) fica em **um único componente** de `app/`, identificado no README; nenhum componente de feature o importa — só o ponto de composição (`main.py`) pode depender dele.
-- [ ] `docs/adr/` contém os ADRs mínimos com `Nível:` preenchido; há ≥1 ADR em cada nível.
-- [ ] O ADR de fallback traz, por feature, a decisão sobre modelo fraco e a evidência observada no provider simulado.
-- [ ] O ADR de execução tem seção por feature citando as características do contrato, e o comportamento implementado bate com ele.
-- [ ] `docs/refactoring-plan.md` contém: componentes-alvo, estratégia, critério de pronto, piloto com medição antes/depois, ≥1 revisão justificada e o registro do handoff.
-- [ ] Tags `v1-coupled` e `v2-decoupled` publicadas no fork; `app/` em `v1-coupled` idêntico ao base; suíte passa nas duas tags.
-- [ ] `provider-fake/`, `edge/` e `data/` não foram alterados.
-- [ ] README contém todas as seções listadas em Entregável.
+- [x] `cp .env.example .env && docker compose up -d --build --wait` sobe tudo, e `curl -s localhost:8000/health` retorna `200` (sem passos manuais).
+- [x] `grep -rE "gpt-fake|claude-fake" app/` → nada.
+- [x] `grep -rE "FAKE_OPENAI_KEY|FAKE_ANTHROPIC_KEY|sk-fake-openai|sk-ant-fake" app/` → nada.
+- [x] `docker compose exec app env` não contém as chaves dos providers.
+- [x] `docker compose config` mostra que o serviço `app` não recebe essas chaves por variável, `env_file` ou arquivo montado.
+- [x] **Troca de modelo**: alterar só a config do gateway + reiniciar só o `gateway`; próxima chamada aparece em `/admin/calls` com o novo modelo; `app` não foi reiniciado.
+- [x] **Governança**: o roteiro do README mostra uma requisição recusada por orçamento e outra por limite de requisições; `/admin/calls` não cresce com as recusadas.
+- [x] **Fallback técnico**: com o primário em `error_500`, a feature responde com sucesso; `/admin/calls` mostra as tentativas no primário (≤ declarado) seguidas do sucesso no destino equivalente do outro provider.
+- [x] **Fallback modelo fraco**: com os dois `large` em `error_500`, cada uma das 4 features se comporta exatamente como a tabela de fallback do README declara.
+- [x] **F1**: resultado completo ≤ 3 s.
+- [x] **F2**: `curl -N` mostra primeiro trecho ≤ 1,5 s, e antes da metade do tempo total.
+- [x] **F3**: pedido do mês responde ≤ 1 s; relatório obtido depois tem `total_tickets = 5000`; chamadas da tarefa `topics` registradas em `/admin/calls`.
+- [x] **F3 falha**: com os dois providers em `error_500`, novo pedido de relatório chega a estado de falha visível com motivo em ≤ 60 s.
+- [x] **F1 timeout**: com o primário da F1 em `timeout`, responde (sucesso via fallback ou erro explícito) em ≤ 15 s.
+- [x] Nenhuma verificação acima produz `504` da borda.
+- [x] Cada modo segue o contrato do padrão do requisito 6; se F2 usa streaming, com `midstream_error` no primário o cliente recebe evento `error` no formato dos Contratos sugeridos.
+- [x] `metrics/results/` contém, para `v1-coupled`, `v2-decoupled` e `main`, CSV com cabeçalho `component,ca,ce,i,a,d` e gráfico A × I com a Main Sequence.
+- [x] Rodar o script da `main` sobre um checkout da `v1-coupled` reproduz o CSV versionado para essa tag.
+- [x] Na `main`, nenhum componente está na zona de dor (A<0,5, I<0,5 e D≥0,5), exceto os declarados como estáveis no ADR da métrica; o componente que chama o gateway e os de feature **não** podem ser exceção.
+- [x] Na `main`, o código que chama o gateway (SDK/cliente HTTP) fica em **um único componente** de `app/`, identificado no README; nenhum componente de feature o importa — só o ponto de composição (`main.py`) pode depender dele.
+- [x] `docs/adr/` contém os ADRs mínimos com `Nível:` preenchido; há ≥1 ADR em cada nível.
+- [x] O ADR de fallback traz, por feature, a decisão sobre modelo fraco e a evidência observada no provider simulado.
+- [x] O ADR de execução tem seção por feature citando as características do contrato, e o comportamento implementado bate com ele.
+- [x] `docs/refactoring-plan.md` contém: componentes-alvo, estratégia, critério de pronto, piloto com medição antes/depois, ≥1 revisão justificada e o registro do handoff.
+- [x] Tags `v1-coupled` e `v2-decoupled` publicadas no fork; `app/` em `v1-coupled` idêntico ao base; suíte passa nas duas tags.
+- [x] `provider-fake/`, `edge/` e `data/` não foram alterados.
+- [x] README contém todas as seções listadas em Entregável.
 
 ---
 

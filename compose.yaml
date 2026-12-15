@@ -22,10 +22,12 @@ services:
   gateway:
     image: ghcr.io/berriai/litellm:v1.102.1
     command: ["--config", "/gateway/config.yaml"]
+    entrypoint: ["/gateway/entrypoint.sh"]
     env_file: .env
     volumes:
       - ./gateway/config.yaml:/gateway/config.yaml:ro
       - ./gateway/create_keys.py:/gateway/create_keys.py:ro
+      - ./gateway/entrypoint.sh:/gateway/entrypoint.sh:ro
     ports:
       - "4000:4000"
     depends_on:
@@ -38,16 +40,6 @@ services:
       interval: 2s
       timeout: 3s
       retries: 20
-
-  gateway-init:
-    image: ghcr.io/berriai/litellm:v1.102.1
-    entrypoint: ["python", "/gateway/create_keys.py"]
-    env_file: .env
-    volumes:
-      - ./gateway/create_keys.py:/gateway/create_keys.py:ro
-    depends_on:
-      gateway:
-        condition: service_healthy
 
   edge:
     image: nginx:1.27-alpine
