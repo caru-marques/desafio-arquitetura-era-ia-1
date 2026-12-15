@@ -165,17 +165,17 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 
 ## Etapa 7 — Decisões nos três níveis / ADRs (Requisito 7)
 
-- [ ] Registrar as decisões em `docs/adr/`, **um arquivo por decisão**, com contexto, opções consideradas, decisão e consequências.
-- [ ] Cada ADR tem a linha `Nível: corporativa`, `Nível: solução` ou `Nível: software`.
-- [ ] Cobrir no mínimo os ADRs abaixo:
-  - [ ] Escolha e posição do gateway.
-  - [ ] Capacidades lógicas e mapeamento para modelos físicos.
-  - [ ] Modo de execução (ADR único, seção por feature).
-  - [ ] Política de fallback (técnico e com modelo fraco; ADR único com seção por feature).
-  - [ ] Governança de chaves, orçamentos e limites.
-  - [ ] Leitura da métrica, com as exceções declaradas (se houver).
-- [ ] Garantir pelo menos uma decisão em **cada** um dos três níveis (ex.: política de providers aceitos / teto mensal de gasto com IA → corporativa).
-- [ ] Justificar cada serviço extra do compose (fila/banco/worker) com um ADR ligado a um requisito.
+- [x] Registrar as decisões em `docs/adr/`, **um arquivo por decisão**, com contexto, opções consideradas, decisão e consequências.
+- [x] Cada ADR tem a linha `Nível: corporativa`, `Nível: solução` ou `Nível: software`.
+- [x] Cobrir no mínimo os ADRs abaixo:
+  - [x] Escolha e posição do gateway.
+  - [x] Capacidades lógicas e mapeamento para modelos físicos.
+  - [x] Modo de execução (ADR único, seção por feature).
+  - [x] Política de fallback (técnico e com modelo fraco; ADR único com seção por feature).
+  - [x] Governança de chaves, orçamentos e limites.
+  - [x] Leitura da métrica, com as exceções declaradas (se houver).
+- [x] Garantir pelo menos uma decisão em **cada** um dos três níveis (ex.: política de providers aceitos / teto mensal de gasto com IA → corporativa).
+- [x] Justificar cada serviço extra do compose (fila/banco/worker) com um ADR ligado a um requisito.
 
 ---
 
