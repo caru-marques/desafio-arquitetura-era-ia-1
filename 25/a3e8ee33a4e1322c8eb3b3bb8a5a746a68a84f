@@ -1,0 +1,63 @@
+docs/adr/0001-governanca-chaves-orcamentos-limites.md
+  s_92da698e011ba5::t_224ee8f7934620 45
+gateway/entrypoint.sh
+  s_92da698e011ba5::t_09eff751622ea1 1-18
+docs/development-plan.md
+  s_ae7e03cb00976d::t_223bfc242127e3 202
+  s_92da698e011ba5::t_2ab3c9817e554b 201
+  s_ae7e03cb00976d::t_2e59f3e5218412 208
+  s_ae7e03cb00976d::t_bf917e3f11ae57 210
+  s_ae7e03cb00976d::t_d3bcac931f585b 209
+  s_ae7e03cb00976d::t_1027e1cd675618 212
+  s_ae7e03cb00976d::t_959903213dde55 224
+  s_ae7e03cb00976d::t_52891d529e5db7 217
+  s_ae7e03cb00976d::t_312d4fee5313fd 211
+  s_ae7e03cb00976d::t_acb60f9620bb5b 218
+  s_ae7e03cb00976d::t_5d7f39fbb81144 225
+  s_ae7e03cb00976d::t_899995e867910f 227
+  s_ae7e03cb00976d::t_8aad6148c4f901 205
+  s_ae7e03cb00976d::t_5dbc87df70e040 213
+  s_ae7e03cb00976d::t_21e85153b332c4 214
+  s_ae7e03cb00976d::t_d4e33462bce895 219
+  s_ae7e03cb00976d::t_2ae9d9ee24c95c 222
+  s_ae7e03cb00976d::t_301d55931730b9 203
+  s_ae7e03cb00976d::t_4c273a72109551 207
+  s_ae7e03cb00976d::t_94d1a6b5807723 223
+  s_ae7e03cb00976d::t_4bdb1e713be7ed 206
+  s_ae7e03cb00976d::t_c77027762356e1 215
+  s_ae7e03cb00976d::t_9b8cb43e09395b 221
+  s_ae7e03cb00976d::t_365d6785baf417 204
+  s_ae7e03cb00976d::t_dc738fb127a4e7 220
+  s_ae7e03cb00976d::t_5cf32b39bebc8b 216
+  s_ae7e03cb00976d::t_768c5a453ecb07 226
+README.md
+  s_92da698e011ba5::t_d2f03a610522e0 282
+  s_92da698e011ba5::t_99c638ef5a6805 97
+compose.yaml
+  s_92da698e011ba5::t_358897a48e3b8a 25
+  s_92da698e011ba5::t_a97a074a3f5f72 30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "25a3e8ee33a4e1322c8eb3b3bb8a5a746a68a84f",
+  "prompts": {},
+  "sessions": {
+    "s_92da698e011ba5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "566b5791-f371-49b5-8714-a0db4d2a8072",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    },
+    "s_ae7e03cb00976d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "338e6176-cdaa-4081-a04f-2c32b9c31cf7",
+        "model": "deepseek-v4-pro-claude"
+      },
+      "human_author": "Carolina Marques <carolina.marques@192.168.0.9>"
+    }
+  }
+}
