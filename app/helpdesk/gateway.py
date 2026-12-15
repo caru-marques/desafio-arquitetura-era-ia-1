@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+
 from openai import OpenAI
 
 from . import config
@@ -31,3 +33,17 @@ class GatewayLLM(LLM):
             messages=[{"role": "user", "content": f"TASK: {task}\n{content}"}],
         )
         return response.choices[0].message.content
+
+    def stream(self, capability: str, task: str, content: str) -> Iterator[str]:
+        response = self._client.chat.completions.create(
+            model=capability,
+            max_tokens=config.MAX_OUTPUT_TOKENS,
+            messages=[{"role": "user", "content": f"TASK: {task}\n{content}"}],
+            stream=True,
+        )
+        for chunk in response:
+            if not chunk.choices:
+                continue
+            delta = chunk.choices[0].delta
+            if delta is not None and delta.content:
+                yield delta.content

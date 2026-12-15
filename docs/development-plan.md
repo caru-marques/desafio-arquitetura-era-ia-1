@@ -146,20 +146,20 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 
 ## Etapa 6 — Decidir o fluxo de cada feature na `main` (Requisito 6)
 
-- [ ] Decidir o modo de execução de cada feature a partir das características do contrato (árvore de decisão: "alguém está esperando agora?", "cabe no orçamento de latência?", "é consumível aos poucos?").
-- [ ] Registrar as 4 decisões em **um único ADR de execução**, com seção por feature e a pergunta da árvore que sustentou cada uma.
-- [ ] Implementar o modo escolhido em `app/helpdesk/main.py` (mudança deliberada de contrato, **após** a tag `v2-decoupled`).
-- [ ] Medir a `main` com o mesmo script e versionar `metrics/results/main.csv` + gráfico.
+- [x] Decidir o modo de execução de cada feature a partir das características do contrato (árvore de decisão: "alguém está esperando agora?", "cabe no orçamento de latência?", "é consumível aos poucos?").
+- [x] Registrar as 4 decisões em **um único ADR de execução**, com seção por feature e a pergunta da árvore que sustentou cada uma.
+- [x] Implementar o modo escolhido em `app/helpdesk/main.py` (mudança deliberada de contrato, **após** a tag `v2-decoupled`).
+- [x] Medir a `main` com o mesmo script e versionar `metrics/results/main.csv` + gráfico.
 
 ### Requisitos de experiência (medidos sempre pela borda `localhost:8000`, provider em modo normal salvo indicação)
-- [ ] **F1** entrega o resultado completo em até **3 s**.
-- [ ] **F2** mostra o primeiro trecho do texto em até **1,5 s** e continua chegando até completar.
-- [ ] **F3** aceita o pedido do mês inteiro (`2026-08-01` a `2026-08-31`) respondendo em até **1 s**; o relatório completo (5.000 tickets) fica disponível depois.
-- [ ] Nenhuma feature termina em `504` da borda, inclusive nos cenários de falha do provider descritos nos critérios.
-- [ ] Se **streaming** (F2): `Content-Type: text/event-stream`; erro no meio do stream chega como evento `error` no formato dos Contratos sugeridos (testar com `midstream_error`).
-- [ ] Se **Asynchronous Request-Reply** (F3): `202 Accepted` + headers `Location` e `Retry-After`; status responde `200` (`pending`/`running`/`failed` com motivo) até `done`; `303 See Other` para o resultado quando `done`; tarefa que não termina chega a `failed` em até **60 s** (nunca fica presa em `running`).
-- [ ] Qualquer feature síncrona tem **timeout explícito** e nunca fica pendurada com provider travado: responde (sucesso via fallback ou erro explícito) em até **15 s**.
-- [ ] Atualizar/complementar os testes na `main` para o novo contrato (a suíte das tags continua sendo o registro do comportamento antigo).
+- [x] **F1** entrega o resultado completo em até **3 s**.
+- [x] **F2** mostra o primeiro trecho do texto em até **1,5 s** e continua chegando até completar.
+- [x] **F3** aceita o pedido do mês inteiro (`2026-08-01` a `2026-08-31`) respondendo em até **1 s**; o relatório completo (5.000 tickets) fica disponível depois.
+- [x] Nenhuma feature termina em `504` da borda, inclusive nos cenários de falha do provider descritos nos critérios.
+- [x] Se **streaming** (F2): `Content-Type: text/event-stream`; erro no meio do stream chega como evento `error` no formato dos Contratos sugeridos (testar com `midstream_error`).
+- [x] Se **Asynchronous Request-Reply** (F3): `202 Accepted` + headers `Location` e `Retry-After`; status responde `200` (`pending`/`running`/`failed` com motivo) até `done`; `303 See Other` para o resultado quando `done`; tarefa que não termina chega a `failed` em até **60 s** (nunca fica presa em `running`).
+- [x] Qualquer feature síncrona tem **timeout explícito** e nunca fica pendurada com provider travado: responde (sucesso via fallback ou erro explícito) em até **15 s**.
+- [x] Atualizar/complementar os testes na `main` para o novo contrato (a suíte das tags continua sendo o registro do comportamento antigo).
 
 ---
 

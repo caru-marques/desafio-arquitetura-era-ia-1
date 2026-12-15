@@ -18,9 +18,14 @@
 # e locais (DB de demonstração, só dentro da rede do compose).
 #
 # Resiliência (ver também o README, seção "Resiliência do gateway"):
-# - request_timeout: timeout explícito gateway→provider (20 s). Cobre a
-#   chamada síncrona mais lenta (sugestão, ~16 s) e corta o modo `timeout`
+# - request_timeout: timeout global explícito gateway→provider (20 s). Cobre
+#   a chamada mais longa (sugestão, streaming ~18 s) e corta o modo `timeout`
 #   do provider (que segura 300 s) bem antes dos 30 s da borda.
+# - timeout por capacidade (litellm_params): as features síncronas
+#   (classification, extraction) e seus fallbacks (`claude-fake-*`) usam
+#   `timeout: 10`, para um provider primário travado resolver via fallback em
+#   ≤ 15 s (10 s + ~1 s do fallback). Streaming/assíncrono (reply-suggestion,
+#   topics-report e seus fallbacks `gpt-fake-*`) mantêm os 20 s globais.
 # - retry_policy: retry limitado (no máximo 1) com backoff exponencial,
 #   apenas para falhas transitórias (5xx/429). Timeout, auth e 400 não são
 #   retentados — timeout de provider travado não é transitório e vai direto
@@ -42,6 +47,7 @@ model_list:
   - model_name: classification
     litellm_params:
       model: openai/gpt-fake-large
+      timeout: 10   # síncrona: provider travado resolve via fallback em ≤ 15 s
       api_base: http://provider-fake:8090/openai/v1
       api_key: os.environ/FAKE_OPENAI_KEY
       input_cost_per_token: 0.0000025   # US$ 2,50 / 1M tokens de entrada
@@ -49,6 +55,7 @@ model_list:
   - model_name: extraction
     litellm_params:
       model: openai/gpt-fake-large
+      timeout: 10   # síncrona: provider travado resolve via fallback em ≤ 15 s
       api_base: http://provider-fake:8090/openai/v1
       api_key: os.environ/FAKE_OPENAI_KEY
       input_cost_per_token: 0.0000025
@@ -82,6 +89,7 @@ model_list:
   - model_name: claude-fake-large
     litellm_params:
       model: anthropic/claude-fake-large
+      timeout: 10   # fallback das features síncronas
       api_base: http://provider-fake:8090/anthropic
       api_key: os.environ/FAKE_ANTHROPIC_KEY
       input_cost_per_token: 0.000003
@@ -102,6 +110,7 @@ model_list:
   - model_name: claude-fake-mini
     litellm_params:
       model: anthropic/claude-fake-mini
+      timeout: 10   # fallback das features síncronas
       api_base: http://provider-fake:8090/anthropic
       api_key: os.environ/FAKE_ANTHROPIC_KEY
       input_cost_per_token: 0.0000008    # US$ 0,80 / 1M tokens de entrada

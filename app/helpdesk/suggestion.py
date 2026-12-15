@@ -1,9 +1,11 @@
+from collections.abc import Iterator
+
 from .interfaces import LLM
-from .schemas import ReplySuggestion, TicketInput
+from .schemas import TicketInput
 
 CAPABILITY = "reply-suggestion"
 
 
-def suggest(llm: LLM, ticket: TicketInput) -> ReplySuggestion:
-    text = llm.complete(CAPABILITY, "suggest", ticket.text)
-    return ReplySuggestion(ticket_id=ticket.ticket_id, suggestion=text)
+def stream(llm: LLM, ticket: TicketInput) -> Iterator[str]:
+    """Gera a sugestão de resposta em trechos, na ordem do texto (streaming)."""
+    yield from llm.stream(CAPABILITY, "suggest", ticket.text)
