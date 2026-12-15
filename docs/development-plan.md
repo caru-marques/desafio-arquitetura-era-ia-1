@@ -105,42 +105,42 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 ### Encerramento da etapa
 - [x] Comportamento externo inalterado: mesmas rotas, mesmos modos de resposta; suíte de caracterização passa **sem alteração**.
 - [x] Medir com o mesmo script e versionar `metrics/results/v2-decoupled.csv` + gráfico.
-- [ ] Marcar o commit com a tag `v2-decoupled` e publicar (`git push --tags`).
-- [ ] Conferir `git diff v1-coupled v2-decoupled -- tests/characterization/` = vazio.
+- [x] Marcar o commit com a tag `v2-decoupled` e publicar (`git push --tags`).
+- [x] Conferir `git diff v1-coupled v2-decoupled -- tests/characterization/` = vazio.
 
 ---
 
 ## Etapa 5 — O AI Gateway completo: governança, resiliência e fallback (Requisito 5)
 
-- [ ] Gateway roda como serviço `gateway` no compose, config versionada em `gateway/`.
+- [x] Gateway roda como serviço `gateway` no compose, config versionada em `gateway/`.
 
 ### Capacidades lógicas
-- [ ] Definir as capacidades lógicas; `app/` só conhece esses nomes lógicos (nenhum `gpt-fake-*`/`claude-fake-*`).
+- [x] Definir as capacidades lógicas; `app/` só conhece esses nomes lógicos (nenhum `gpt-fake-*`/`claude-fake-*`).
 
 ### Credenciais
-- [ ] Chaves dos providers vivem **só no gateway**.
-- [ ] A aplicação usa uma **chave do próprio gateway** (virtual key ou equivalente).
+- [x] Chaves dos providers vivem **só no gateway**.
+- [x] A aplicação usa uma **chave do próprio gateway** (virtual key ou equivalente).
 
 ### Troca de modelo por configuração
-- [ ] Garantir que trocar o modelo físico de uma capacidade exige alterar **só a configuração do gateway** e reiniciar **só o gateway** (app não é reconstruída nem reiniciada).
+- [x] Garantir que trocar o modelo físico de uma capacidade exige alterar **só a configuração do gateway** e reiniciar **só o gateway** (app não é reconstruída nem reiniciada).
 
 ### Governança
-- [ ] Criar pelo menos **uma chave com orçamento (budget)** e **uma com limite de requisições**.
-- [ ] Uma requisição fora do limite é recusada pelo gateway **antes** de chegar ao provider.
-- [ ] Atentar às pistas: DB para virtual keys/budget; chaves criadas **sem passo manual**; o gateway pode não conhecer o preço do simulador (custo zero → orçamento não estoura — usar os preços do README do provider).
+- [x] Criar pelo menos **uma chave com orçamento (budget)** e **uma com limite de requisições**.
+- [x] Uma requisição fora do limite é recusada pelo gateway **antes** de chegar ao provider.
+- [x] Atentar às pistas: DB para virtual keys/budget; chaves criadas **sem passo manual**; o gateway pode não conhecer o preço do simulador (custo zero → orçamento não estoura — usar os preços do README do provider).
 
 ### Resiliência
-- [ ] Timeout explícito.
-- [ ] Retry limitado e com **backoff** para falhas transitórias.
-- [ ] Fallback técnico para um destino equivalente em outro provider, para **toda** capacidade.
-- [ ] Declarar no README o **número máximo de tentativas por destino** (primário, fallback técnico e, se houver, modelo fraco).
-- [ ] Evitar retries multiplicados (SDK + gateway + app) — conferir no `/admin/calls`.
+- [x] Timeout explícito.
+- [x] Retry limitado e com **backoff** para falhas transitórias.
+- [x] Fallback técnico para um destino equivalente em outro provider, para **toda** capacidade.
+- [x] Declarar no README o **número máximo de tentativas por destino** (primário, fallback técnico e, se houver, modelo fraco).
+- [x] Evitar retries multiplicados (SDK + gateway + app) — conferir no `/admin/calls`.
 
 ### Fallback com modelo fraco (decisão feature a feature)
-- [ ] Para cada feature, decidir se, sem nenhum `large` disponível, responde com `mini` ou falha explicitamente.
-- [ ] Sustentar cada decisão com a **evidência observada** no provider simulado (comparar saída large vs mini por tarefa).
-- [ ] Registrar no ADR de fallback (seção por feature).
-- [ ] Se alguma limitação real do gateway existir, documentá-la no ADR e resolver o efeito exigido na aplicação.
+- [x] Para cada feature, decidir se, sem nenhum `large` disponível, responde com `mini` ou falha explicitamente.
+- [x] Sustentar cada decisão com a **evidência observada** no provider simulado (comparar saída large vs mini por tarefa).
+- [x] Registrar no ADR de fallback (seção por feature).
+- [x] Se alguma limitação real do gateway existir, documentá-la no ADR e resolver o efeito exigido na aplicação.
 
 ---
 

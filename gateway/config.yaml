@@ -7,28 +7,132 @@
 # As chaves dos providers são lidas do ambiente do serviço `gateway`
 # (env_file: .env no compose). A chave do próprio gateway (master key)
 # vem de GATEWAY_KEY.
+#
+# Governança: o LiteLLM não conhece o preço dos modelos simulados do
+# provider-fake. Sem declarar `input_cost_per_token`/`output_cost_per_token`,
+# todo gasto é contado como zero e nenhum orçamento estoura. Os valores
+# abaixo vêm da tabela de Modelos do provider-fake/README.md.
+#
+# O banco (Postgres, serviço `postgres` no compose) é obrigatório para
+# virtual keys, orçamentos e rastreio de gasto. As credenciais são fixas
+# e locais (DB de demonstração, só dentro da rede do compose).
+#
+# Resiliência (ver também o README, seção "Resiliência do gateway"):
+# - request_timeout: timeout explícito gateway→provider (20 s). Cobre a
+#   chamada síncrona mais lenta (sugestão, ~16 s) e corta o modo `timeout`
+#   do provider (que segura 300 s) bem antes dos 30 s da borda.
+# - retry_policy: retry limitado (no máximo 1) com backoff exponencial,
+#   apenas para falhas transitórias (5xx/429). Timeout, auth e 400 não são
+#   retentados — timeout de provider travado não é transitório e vai direto
+#   ao fallback.
+# - fallbacks: toda capacidade tem um destino equivalente (modelo `large`
+#   do outro provider) para fallback técnico. Para 3 das 4 capacidades há um
+#   segundo destino, o modelo `mini` (mais barato/rápido), usado como último
+#   recurso quando nenhum `large` está disponível. `extraction` NÃO tem mini:
+#   o `mini` devolve o número da nota fiscal em vez do número do pedido, o que
+#   gera troca/devolução errada — então ela falha explicitamente (ver ADR 0002).
+#
+# Evitar retries multiplicados: o retry mora só aqui. O app usa
+# `max_retries=0` no SDK do OpenAI e o LiteLLM fixa em 0 o retry dos SDKs
+# dos providers — então uma falha transitória gera exatamente
+# (1 inicial + 1 retry) no primário e, se ainda falhar, (1 + 1) no fallback.
 
 model_list:
+  # Capacidades lógicas — o que `app/` consome.
   - model_name: classification
     litellm_params:
       model: openai/gpt-fake-large
       api_base: http://provider-fake:8090/openai/v1
       api_key: os.environ/FAKE_OPENAI_KEY
+      input_cost_per_token: 0.0000025   # US$ 2,50 / 1M tokens de entrada
+      output_cost_per_token: 0.00001    # US$ 10,00 / 1M tokens de saída
   - model_name: extraction
     litellm_params:
       model: openai/gpt-fake-large
       api_base: http://provider-fake:8090/openai/v1
       api_key: os.environ/FAKE_OPENAI_KEY
+      input_cost_per_token: 0.0000025
+      output_cost_per_token: 0.00001
   - model_name: reply-suggestion
     litellm_params:
       model: anthropic/claude-fake-large
       api_base: http://provider-fake:8090/anthropic
       api_key: os.environ/FAKE_ANTHROPIC_KEY
+      input_cost_per_token: 0.000003    # US$ 3,00 / 1M tokens de entrada
+      output_cost_per_token: 0.000015   # US$ 15,00 / 1M tokens de saída
   - model_name: topics-report
     litellm_params:
       model: anthropic/claude-fake-large
       api_base: http://provider-fake:8090/anthropic
       api_key: os.environ/FAKE_ANTHROPIC_KEY
+      input_cost_per_token: 0.000003
+      output_cost_per_token: 0.000015
+
+  # Destinos de fallback técnico (os modelos `large` equivalentes no outro
+  # provider). Não são capacidades expostas ao `app/`; só aparecem como alvo
+  # dos `fallbacks` abaixo. Os `large` dos dois providers são equivalentes,
+  # então o fallback preserva a saída que a suíte de caracterização fixou.
+  - model_name: gpt-fake-large
+    litellm_params:
+      model: openai/gpt-fake-large
+      api_base: http://provider-fake:8090/openai/v1
+      api_key: os.environ/FAKE_OPENAI_KEY
+      input_cost_per_token: 0.0000025
+      output_cost_per_token: 0.00001
+  - model_name: claude-fake-large
+    litellm_params:
+      model: anthropic/claude-fake-large
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+      input_cost_per_token: 0.000003
+      output_cost_per_token: 0.000015
+
+  # Destinos de fallback com modelo fraco (`mini`): mais baratos e rápidos,
+  # usados só como último recurso quando os dois `large` estão indisponíveis.
+  # Os `mini` dos dois providers são equivalentes entre si. Só entram na cadeia
+  # das capacidades cuja tarefa o `mini` executa de forma aceitável
+  # (classification, reply-suggestion, topics-report — ver ADR 0002).
+  - model_name: gpt-fake-mini
+    litellm_params:
+      model: openai/gpt-fake-mini
+      api_base: http://provider-fake:8090/openai/v1
+      api_key: os.environ/FAKE_OPENAI_KEY
+      input_cost_per_token: 0.00000015   # US$ 0,15 / 1M tokens de entrada
+      output_cost_per_token: 0.0000006   # US$ 0,60 / 1M tokens de saída
+  - model_name: claude-fake-mini
+    litellm_params:
+      model: anthropic/claude-fake-mini
+      api_base: http://provider-fake:8090/anthropic
+      api_key: os.environ/FAKE_ANTHROPIC_KEY
+      input_cost_per_token: 0.0000008    # US$ 0,80 / 1M tokens de entrada
+      output_cost_per_token: 0.000004    # US$ 4,00 / 1M tokens de saída
+
+litellm_settings:
+  request_timeout: 20   # segundos; timeout explícito gateway→provider
+
+router_settings:
+  # Fallback em cadeia: capacidade → [equivalente `large` no outro provider,
+  # `mini` como último recurso]. O segundo destino só é tentado se o primeiro
+  # também falhar. `extraction` fica só com o `large` equivalente e, se ele
+  # também falhar, o gateway devolve erro — a aplicação o traduz numa falha
+  # explícita (o `mini` erra o número do pedido; ver ADR 0002).
+  fallbacks:
+    - classification: ["claude-fake-large", "claude-fake-mini"]
+    - extraction: ["claude-fake-large"]
+    - reply-suggestion: ["gpt-fake-large", "gpt-fake-mini"]
+    - topics-report: ["gpt-fake-large", "gpt-fake-mini"]
+  # Retry limitado (no máximo 1 retry) e com backoff exponencial, só para
+  # falhas transitórias. O LiteLLM aplica backoff exponencial (base 0,5 s,
+  # dobrando, teto 8 s) com jitter, e respeita o header Retry-After do 429.
+  retry_policy:
+    AuthenticationErrorRetries: 0
+    BadRequestErrorRetries: 0
+    TimeoutErrorRetries: 0
+    RateLimitErrorRetries: 1
+    InternalServerErrorRetries: 1
+    ServiceUnavailableErrorRetries: 1
+    DefaultRetries: 0
 
 general_settings:
   master_key: os.environ/GATEWAY_KEY
+  database_url: postgresql://litellm:litellm@postgres:5432/litellm

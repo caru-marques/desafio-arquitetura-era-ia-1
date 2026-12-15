@@ -205,6 +205,43 @@ python3 -m unittest discover -s tests/characterization -v
 
 O host pode ser sobrescrito com a variável `HELPDESK_BASE_URL` (padrão `http://localhost:8000`). A suíte é o registro observável do comportamento da `v1-coupled` e deve passar, sem alteração, também na `v2-decoupled`.
 
+## Resiliência do gateway
+
+A resiliência mora no gateway (`gateway/config.yaml`), num único lugar. O `app/` não configura retry (usa `max_retries=0` no SDK) e só tem um timeout de segurança na chamada ao gateway — assim os retries não se multiplicam entre o SDK do app, o gateway e os SDKs dos providers.
+
+- **Timeout explícito**: `litellm_settings.request_timeout = 20` (segundos) no gateway→provider. Cobre a chamada síncrona mais lenta (sugestão, ~16 s) e corta o modo `timeout` do provider (que segura 300 s) bem antes dos 30 s da borda. O `app/` tem `GATEWAY_TIMEOUT = 25` na chamada ao gateway.
+- **Retry limitado e com backoff**: `router_settings.retry_policy` retenta, no máximo **1 vez**, apenas falhas transitórias (`5xx` e `429`), com backoff exponencial (base 0,5 s, dobrando, teto 8 s, com jitter) e respeitando o `Retry-After` do `429`. `timeout`, `401`/`403` e `400` **não** são retentados — timeout de provider travado não é transitório e vai direto ao fallback.
+- **Fallback técnico para toda capacidade**: `router_settings.fallbacks` leva cada capacidade a um destino equivalente (o modelo `large` do outro provider, que produz a mesma saída).
+- **Fallback com modelo fraco (feature a feature)**: quando nenhum `large` está disponível, `classification`, `reply-suggestion` e `topics-report` caem para um `mini`; `extraction` **falha explicitamente**, porque o `mini` erra o número do pedido. A decisão e a evidência (saída `large` vs `mini` por tarefa) estão em [docs/adr/0002-politica-fallback.md](docs/adr/0002-politica-fallback.md).
+
+Veja as tabelas abaixo.
+
+Número máximo de tentativas por destino:
+
+| Destino | Falha transitória (5xx/429) | Timeout |
+|---|---|---|
+| Primário | 2 (1 inicial + 1 retry com backoff) | 1 (não é retentado; segue ao fallback) |
+| Fallback técnico | 2 (1 inicial + 1 retry com backoff) | 1 |
+| Modelo fraco (`mini`) | 2 (1 inicial + 1 retry com backoff) | 1 |
+
+Capacidade → primário → fallback técnico → modelo fraco:
+
+| Capacidade | Feature | Primário | Fallback técnico | Modelo fraco (sem `large`) |
+|---|---|---|---|---|
+| `classification` | F1 | `openai/gpt-fake-large` | `anthropic/claude-fake-large` | `anthropic/claude-fake-mini` |
+| `extraction` | F4 | `openai/gpt-fake-large` | `anthropic/claude-fake-large` | — (falha explícita) |
+| `reply-suggestion` | F2 | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | `openai/gpt-fake-mini` |
+| `topics-report` | F3 | `anthropic/claude-fake-large` | `openai/gpt-fake-large` | `openai/gpt-fake-mini` |
+
+Tabela de fallback (o que cada feature responde quando não há nenhum `large` disponível):
+
+| Feature | Resposta sem `large` |
+|---|---|
+| F1 Classificar ticket | `200` com `category`/`priority` corretos, via `mini` (saída idêntica ao `large`) |
+| F2 Sugerir resposta | `200` com sugestão válida e mais curta, via `mini` |
+| F3 Relatório de temas | `200` com o relatório correto, via `mini` (saída idêntica ao `large`) |
+| F4 Extrair dados do pedido | `503` `{"detail": "Nenhum modelo disponível para esta capacidade"}` — o `mini` erraria o número do pedido |
+
 ## Tecnologias obrigatórias
 
 - Docker e Docker Compose v2

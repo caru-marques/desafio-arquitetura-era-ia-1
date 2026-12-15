@@ -13,9 +13,15 @@ class GatewayLLM(LLM):
     """
 
     def __init__(self) -> None:
+        # timeout explícito + retry desligado: o retry/fallback é política do
+        # gateway, não do app. Se o app também retentasse, os retries se
+        # multiplicariam (SDK do app × gateway × SDK do provider) — o
+        # `/admin/calls` mostraria isso na hora.
         self._client = OpenAI(
             api_key=config.GATEWAY_KEY,
             base_url=config.GATEWAY_BASE_URL,
+            timeout=config.GATEWAY_TIMEOUT,
+            max_retries=0,
         )
 
     def complete(self, capability: str, task: str, content: str) -> str:
