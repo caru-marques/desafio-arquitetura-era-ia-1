@@ -181,16 +181,16 @@ Objetivo: reproduzir e transformar em fatos as quatro dores do cenário, **antes
 
 ## Etapa 8 — README final (seções obrigatórias do Entregável)
 
-- [ ] **Visão geral** — 1–2 parágrafos, incluindo como o sistema se comporta quando um provider cai.
-- [ ] **Diagnóstico da v1** — as quatro dores, cada uma com comando, resultado observado e causa no código.
-- [ ] **Como rodar** — subida, testes de caracterização e script de métrica, com comandos exatos.
-- [ ] **Métrica** — leitura dos três gráficos (o que saiu de onde e por quê) e exceções declaradas.
-- [ ] **Tabela de capacidades** — capacidade lógica, feature que a usa, modelo primário, fallback técnico, política com modelo fraco e número máximo de tentativas por destino.
-- [ ] **Tabela de fallback** — para cada feature, o que acontece sem modelo `large` disponível (qual resposta, qual status).
-- [ ] **Fluxos** — para cada feature, o modo escolhido e como consumir o resultado, com o `curl` exato.
-- [ ] **Troca de modelo** — qual arquivo alterar, o que alterar e qual comando executar.
-- [ ] **Roteiro de governança** — comandos que demonstram recusa por orçamento e por limite de requisições.
-- [ ] **Mapa de decisões** — tabela com cada ADR, seu nível e uma linha de resumo.
+- [x] **Visão geral** — 1–2 parágrafos, incluindo como o sistema se comporta quando um provider cai.
+- [x] **Diagnóstico da v1** — as quatro dores, cada uma com comando, resultado observado e causa no código.
+- [x] **Como rodar** — subida, testes de caracterização e script de métrica, com comandos exatos.
+- [x] **Métrica** — leitura dos três gráficos (o que saiu de onde e por quê) e exceções declaradas.
+- [x] **Tabela de capacidades** — capacidade lógica, feature que a usa, modelo primário, fallback técnico, política com modelo fraco e número máximo de tentativas por destino.
+- [x] **Tabela de fallback** — para cada feature, o que acontece sem modelo `large` disponível (qual resposta, qual status).
+- [x] **Fluxos** — para cada feature, o modo escolhido e como consumir o resultado, com o `curl` exato.
+- [x] **Troca de modelo** — qual arquivo alterar, o que alterar e qual comando executar.
+- [x] **Roteiro de governança** — comandos que demonstram recusa por orçamento e por limite de requisições.
+- [x] **Mapa de decisões** — tabela com cada ADR, seu nível e uma linha de resumo.
 
 ---
 
